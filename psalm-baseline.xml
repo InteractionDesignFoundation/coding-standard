@@ -26,24 +26,28 @@
       <code><![CDATA[Tokens::$methodPrefixes]]></code>
     </DeprecatedProperty>
     <InternalMethod>
+      <code><![CDATA[NamespaceHelper::getUnqualifiedNameFromFullyQualifiedName($className)]]></code>
+      <code><![CDATA[NamespaceHelper::resolveClassName($phpcsFile, $classToken['content'], $classPointer)]]></code>
       <code><![CDATA[TokenHelper::findNextEffective($phpcsFile, $lastCommaPointer + 1, $parenthesisPointers['closer'])]]></code>
       <code><![CDATA[TokenHelper::findNextEffective($phpcsFile, $stringPointer + 1)]]></code>
-      <code><![CDATA[TokenHelper::findPreviousEffective($phpcsFile, $operatorPointer - 1)]]></code>
+      <code><![CDATA[TokenHelper::findPreviousEffective($phpcsFile, $previousPointer - 1)]]></code>
       <code><![CDATA[TokenHelper::findPreviousEffective($phpcsFile, $stringPointer - 1)]]></code>
     </InternalMethod>
     <MixedArgument>
+      <code><![CDATA[$classToken['content']]]></code>
       <code><![CDATA[$lastCommaPointer + 1]]></code>
     </MixedArgument>
     <MixedArrayAccess>
-      <code><![CDATA[$tokens[$classPointer]['code']]]></code>
+      <code><![CDATA[$classToken['code']]]></code>
+      <code><![CDATA[$classToken['content']]]></code>
       <code><![CDATA[$tokens[$classPointer]['content']]]></code>
       <code><![CDATA[$tokens[$i]['bracket_closer']]]></code>
       <code><![CDATA[$tokens[$i]['code']]]></code>
       <code><![CDATA[$tokens[$i]['parenthesis_closer']]]></code>
-      <code><![CDATA[$tokens[$operatorPointer]['code']]]></code>
       <code><![CDATA[$tokens[$parenthesisOpenerPointer]['code']]]></code>
       <code><![CDATA[$tokens[$parenthesisOpenerPointer]['parenthesis_closer']]]></code>
       <code><![CDATA[$tokens[$previousPointer]['code']]]></code>
+      <code><![CDATA[$tokens[$stringPointer]['content']]]></code>
       <code><![CDATA[$tokens[$stringPointer]['content']]]></code>
     </MixedArrayAccess>
     <MixedArrayOffset>
@@ -61,6 +65,7 @@
       <code><![CDATA[$tokens[$i]]]></code>
     </MixedArrayTypeCoercion>
     <MixedAssignment>
+      <code><![CDATA[$classToken]]></code>
       <code><![CDATA[$commaPointers[]]]></code>
       <code><![CDATA[$i]]></code>
       <code><![CDATA[$i]]></code>
@@ -70,15 +75,9 @@
     <MixedOperand>
       <code><![CDATA[$i]]></code>
       <code><![CDATA[$lastCommaPointer]]></code>
+      <code><![CDATA[$tokens[$classPointer]['content']]]></code>
+      <code><![CDATA[$tokens[$stringPointer]['content']]]></code>
     </MixedOperand>
-    <MixedReturnStatement>
-      <code><![CDATA[in_array($tokens[$classPointer]['code'], [\T_STRING, \T_SELF, \T_PARENT, \T_STATIC], true)
-            ? $tokens[$classPointer]['content']
-            : null]]></code>
-      <code><![CDATA[in_array($tokens[$classPointer]['code'], [\T_STRING, \T_SELF, \T_PARENT, \T_STATIC], true)
-            ? $tokens[$classPointer]['content']
-            : null]]></code>
-    </MixedReturnStatement>
     <ParamNameMismatch>
       <code><![CDATA[$stringPointer]]></code>
     </ParamNameMismatch>

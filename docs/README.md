@@ -81,6 +81,8 @@ Require that configured function or static-method calls pass at least a given nu
 </rule>
 ```
 
+A `staticMethods` key with a namespace matches only that class, however the call refers to it (`use` imports and aliases are resolved). A key with a short class name (`Carbon::createFromFormat`) matches a class with that name in any namespace. Object calls (`$carbon->format()`) are not checked.
+
 ## Laravel
 
 ### Laravel.DisallowGuardedAttribute

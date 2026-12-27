@@ -2,6 +2,7 @@
 
 namespace IxDFCodingStandard\Sniffs\Functions;
 
+use IxDFCodingStandard\Helpers\NamespaceHelper;
 use IxDFCodingStandard\Helpers\TokenHelper;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -15,7 +16,10 @@ final class MissingOptionalArgumentSniff implements Sniff
     /** @var array<string, int> */
     public array $functions = [];
 
-    /** @var array<string, int> */
+    /**
+     * A class with a namespace ("\App\Foo::bar") matches only that class, a short name ("Foo::bar") matches it in any namespace.
+     * @var array<string, int>
+     */
     public array $staticMethods = [];
 
     /** @return array<int, (int|string)> */
@@ -48,21 +52,22 @@ final class MissingOptionalArgumentSniff implements Sniff
             return; // skip function/methods declarations
         }
 
-        $isMethodCall = in_array($tokens[$previousPointer]['code'], [\T_OBJECT_OPERATOR, \T_DOUBLE_COLON], true);
-        $fullyQualifiedFunctionName = $functionName;
+        if (in_array($tokens[$previousPointer]['code'], [\T_OBJECT_OPERATOR, \T_NULLSAFE_OBJECT_OPERATOR], true)) {
+            return; // the class of an object is unknown without type inference
+        }
 
-        if ($isMethodCall) {
-            $fqcn = $this->getClassNameOfMethodCall($phpcsFile, $previousPointer);
-            $fullyQualifiedFunctionName = "{$fqcn}::{$functionName}";
+        if ($tokens[$previousPointer]['code'] === \T_DOUBLE_COLON) {
+            $classPointer = TokenHelper::findPreviousEffective($phpcsFile, $previousPointer - 1);
+            assert($classPointer !== null); // an expression always precedes the double colon
 
-            if (! array_key_exists($fullyQualifiedFunctionName, $this->staticMethods)) {
-                return;
-            }
-
-            $expectedArgumentsNumber = $this->staticMethods[$fullyQualifiedFunctionName];
-        } elseif (array_key_exists($functionName, $this->functions)) {
-            $expectedArgumentsNumber = $this->functions[$functionName];
+            $calledName = "{$tokens[$classPointer]['content']}::{$tokens[$stringPointer]['content']}";
+            $expectedArgumentsNumber = $this->findExpectedArgumentsNumberOfStaticMethod($phpcsFile, $classPointer, $functionName);
         } else {
+            $calledName = $functionName;
+            $expectedArgumentsNumber = $this->functions[$functionName] ?? null;
+        }
+
+        if ($expectedArgumentsNumber === null) {
             return;
         }
 
@@ -70,7 +75,7 @@ final class MissingOptionalArgumentSniff implements Sniff
 
         if ($actualArgumentsNumber < $expectedArgumentsNumber) {
             $phpcsFile->addError(
-                sprintf('Missing argument in %s() call: %d arguments used, at least %d expected.', $fullyQualifiedFunctionName, $actualArgumentsNumber, $expectedArgumentsNumber),
+                sprintf('Missing argument in %s() call: %d arguments used, at least %d expected.', $calledName, $actualArgumentsNumber, $expectedArgumentsNumber),
                 $stringPointer,
                 self::CODE_MISSING_OPTIONAL_ARGUMENT
             );
@@ -114,24 +119,31 @@ final class MissingOptionalArgumentSniff implements Sniff
         return $actualArgumentsNumber;
     }
 
-    /**
-     * Given a position of a method call operator, find the class name it belongs to.
-     * @param int $operatorPointer The position of the object operator or the double colon.
-     * @return string|null Class name of a static call. Null for an object call: its class is unknown without type inference.
-     */
-    private function getClassNameOfMethodCall(File $phpcsFile, int $operatorPointer): ?string
-    {
-        $tokens = $phpcsFile->getTokens();
+    private function findExpectedArgumentsNumberOfStaticMethod(
+        File $phpcsFile,
+        int $classPointer,
+        string $methodName
+    ): ?int {
+        $classToken = $phpcsFile->getTokens()[$classPointer];
 
-        if ($tokens[$operatorPointer]['code'] !== \T_DOUBLE_COLON) {
+        if (! in_array($classToken['code'], [...TokenHelper::NAME_TOKEN_CODES, \T_SELF, \T_PARENT, \T_STATIC], true)) {
             return null;
         }
 
-        $classPointer = TokenHelper::findPreviousEffective($phpcsFile, $operatorPointer - 1);
-        assert($classPointer !== null); // an expression always precedes the double colon
+        $className = strtolower(NamespaceHelper::resolveClassName($phpcsFile, $classToken['content'], $classPointer));
+        $shortClassName = NamespaceHelper::getUnqualifiedNameFromFullyQualifiedName($className);
 
-        return in_array($tokens[$classPointer]['code'], [\T_STRING, \T_SELF, \T_PARENT, \T_STATIC], true)
-            ? $tokens[$classPointer]['content']
-            : null;
+        foreach ($this->staticMethods as $staticMethod => $expectedArgumentsNumber) {
+            $staticMethod = strtolower($staticMethod);
+            $isMatch = str_contains($staticMethod, '\\')
+                ? ltrim($staticMethod, '\\') === ltrim("{$className}::{$methodName}", '\\')
+                : $staticMethod === "{$shortClassName}::{$methodName}";
+
+            if ($isMatch) {
+                return $expectedArgumentsNumber;
+            }
+        }
+
+        return null;
     }
 }
