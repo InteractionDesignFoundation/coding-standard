@@ -24,6 +24,7 @@ final class DisallowGuardedAttributeSniff extends AbstractScopeSniff
     }
 
     /** @inheritDoc */
+    #[\Override]
     protected function processTokenWithinScope(File $phpcsFile, $varPointer, $currScope): void
     {
         $varToken = $phpcsFile->getTokens()[$varPointer];
@@ -57,6 +58,7 @@ final class DisallowGuardedAttributeSniff extends AbstractScopeSniff
     }
 
     /** @inheritDoc */
+    #[\Override]
     protected function processTokenOutsideScope(File $phpcsFile, $stackPtr): void
     {
         // nothing to do here

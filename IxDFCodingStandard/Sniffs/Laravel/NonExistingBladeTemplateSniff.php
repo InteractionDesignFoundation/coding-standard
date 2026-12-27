@@ -40,12 +40,14 @@ final class NonExistingBladeTemplateSniff implements Sniff
     }
 
     /** @inheritDoc */
+    #[\Override]
     public function register(): array
     {
         return [\T_OPEN_TAG, \T_INLINE_HTML, \T_STRING];
     }
 
     /** @inheritDoc */
+    #[\Override]
     public function process(File $phpcsFile, $stackPtr): int // phpcs:ignore SlevomatCodingStandard.Complexity.Cognitive.ComplexityTooHigh
     {
         $filename = $phpcsFile->getFilename();

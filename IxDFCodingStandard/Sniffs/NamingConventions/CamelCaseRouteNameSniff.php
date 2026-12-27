@@ -12,12 +12,14 @@ final class CamelCaseRouteNameSniff implements Sniff
     private const string PATTERN_CAMEL_CASE = '/^[^-_\s]++$/';
 
     /** @inheritDoc */
+    #[\Override]
     public function register(): array
     {
         return [\T_STRING];
     }
 
     /** @inheritDoc */
+    #[\Override]
     public function process(File $phpcsFile, $stringPointer): void
     {
         $tokens = $phpcsFile->getTokens();
@@ -33,7 +35,7 @@ final class CamelCaseRouteNameSniff implements Sniff
     /**
      * Finds the route name and tests it against the camel case pattern.
      * If an issue is found, it adds an error.
-     * @param array<string, int, array<string>> $tokens
+     * @param array<array<string>> $tokens
      **/
     public function processRouteName(File $phpcsFile, int $stackPointer, array $tokens): void
     {

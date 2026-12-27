@@ -21,6 +21,7 @@ final class RequireCustomAbortMessageSniff implements Sniff
     private array $functionNames = [];
 
     /** @inheritDoc */
+    #[\Override]
     public function register(): array
     {
         // cache to improve performance
@@ -30,6 +31,7 @@ final class RequireCustomAbortMessageSniff implements Sniff
     }
 
     /** @param int $functionPointer */
+    #[\Override]
     public function process(File $phpcsFile, $functionPointer): void // phpcs:ignore SlevomatCodingStandard.Complexity.Cognitive.ComplexityTooHigh,SlevomatCodingStandard.Functions.FunctionLength.FunctionLength
     {
         $tokens = $phpcsFile->getTokens();

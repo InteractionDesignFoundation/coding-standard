@@ -8,6 +8,8 @@
     findUnusedBaselineEntry="true"
     findUnusedCode="false"
     errorBaseline="psalm-baseline.xml"
+    autoloader="vendor/squizlabs/php_codesniffer/autoload.php"
+    allConstantsGlobal="true"
     cacheDirectory=".cache/psalm"
 >
     <projectFiles>
