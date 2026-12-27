@@ -42,6 +42,7 @@ final class MissingOptionalArgumentSniff implements Sniff
         $functionName = strtolower(ltrim((string) $tokens[$stringPointer]['content'], '\\'));
 
         $previousPointer = TokenHelper::findPreviousEffective($phpcsFile, $stringPointer - 1);
+        assert($previousPointer !== null); // at least the PHP open tag precedes a name
 
         if (in_array($tokens[$previousPointer]['code'], [...Tokens::$methodPrefixes, \T_FUNCTION], true)) {
             return; // skip function/methods declarations
@@ -51,7 +52,7 @@ final class MissingOptionalArgumentSniff implements Sniff
         $fullyQualifiedFunctionName = $functionName;
 
         if ($isMethodCall) {
-            $fqcn = $this->getClassNameOfMethodCall($phpcsFile, $stringPointer);
+            $fqcn = $this->getClassNameOfMethodCall($phpcsFile, $previousPointer);
             $fullyQualifiedFunctionName = "{$fqcn}::{$functionName}";
 
             if (! array_key_exists($fullyQualifiedFunctionName, $this->staticMethods)) {
@@ -114,44 +115,23 @@ final class MissingOptionalArgumentSniff implements Sniff
     }
 
     /**
-     * Given a position of a method call token, find the class name it belongs to.
-     * @param int $stackPointer The position of the token in the stack passed in $tokens.
-     * @return class-string|null Returns class name if found, null otherwise.
+     * Given a position of a method call operator, find the class name it belongs to.
+     * @param int $operatorPointer The position of the object operator or the double colon.
+     * @return string|null Class name of a static call. Null for an object call: its class is unknown without type inference.
      */
-    private function getClassNameOfMethodCall(File $phpcsFile, int $stackPointer): ?string // phpcs:ignore SlevomatCodingStandard.Complexity.Cognitive.ComplexityTooHigh
+    private function getClassNameOfMethodCall(File $phpcsFile, int $operatorPointer): ?string
     {
         $tokens = $phpcsFile->getTokens();
 
-        // Go back and find the object operator or double colon
-        $operator = $phpcsFile->findPrevious(
-            [\T_OBJECT_OPERATOR, \T_DOUBLE_COLON],
-            $stackPointer - 1
-        );
-
-        if ($operator === false) {
-            return null; // It's not a method call on an object or static class method call
+        if ($tokens[$operatorPointer]['code'] !== \T_DOUBLE_COLON) {
+            return null;
         }
 
-        // For static calls using ::
-        if ($tokens[$operator]['code'] === \T_DOUBLE_COLON) {
-            // Get the string before the double colon, which should be the class name or self, parent, etc.
-            $prev = $phpcsFile->findPrevious(Tokens::$emptyTokens, $operator - 1, null, true);
-            if (in_array($tokens[$prev]['code'], [\T_STRING, \T_SELF, \T_PARENT, \T_STATIC], true)) {
-                return $tokens[$prev]['content'];
-            }
-        }
+        $classPointer = TokenHelper::findPreviousEffective($phpcsFile, $operatorPointer - 1);
+        assert($classPointer !== null); // an expression always precedes the double colon
 
-        // For object instance calls using ->
-        if ($tokens[$operator]['code'] === \T_OBJECT_OPERATOR) {
-            // Finding the variable or the string before -> which could be the object instance
-            $prev = $phpcsFile->findPrevious(Tokens::$emptyTokens, $operator - 1, null, true);
-            if ($tokens[$prev]['code'] === \T_VARIABLE) {
-                // Classname presented as a variable, getting actual class name for an instance variable
-                // is complex and may require more in-depth analysis or static code analysis tools.
-                return null;
-            }
-        }
-
-        return null;
+        return in_array($tokens[$classPointer]['code'], [\T_STRING, \T_SELF, \T_PARENT, \T_STATIC], true)
+            ? $tokens[$classPointer]['content']
+            : null;
     }
 }

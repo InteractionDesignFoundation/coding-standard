@@ -4,9 +4,6 @@
     <ParamNameMismatch>
       <code><![CDATA[$classPointer]]></code>
     </ParamNameMismatch>
-    <PossiblyNullArgument>
-      <code><![CDATA[$replaceBy]]></code>
-    </PossiblyNullArgument>
   </file>
   <file src="IxDFCodingStandard/Sniffs/Classes/ForbidMethodDeclarationSniff.php">
     <ArgumentTypeCoercion>
@@ -26,28 +23,26 @@
   </file>
   <file src="IxDFCodingStandard/Sniffs/Functions/MissingOptionalArgumentSniff.php">
     <DeprecatedProperty>
-      <code><![CDATA[Tokens::$emptyTokens]]></code>
-      <code><![CDATA[Tokens::$emptyTokens]]></code>
       <code><![CDATA[Tokens::$methodPrefixes]]></code>
     </DeprecatedProperty>
     <InternalMethod>
       <code><![CDATA[TokenHelper::findNextEffective($phpcsFile, $lastCommaPointer + 1, $parenthesisPointers['closer'])]]></code>
       <code><![CDATA[TokenHelper::findNextEffective($phpcsFile, $stringPointer + 1)]]></code>
+      <code><![CDATA[TokenHelper::findPreviousEffective($phpcsFile, $operatorPointer - 1)]]></code>
       <code><![CDATA[TokenHelper::findPreviousEffective($phpcsFile, $stringPointer - 1)]]></code>
     </InternalMethod>
     <MixedArgument>
       <code><![CDATA[$lastCommaPointer + 1]]></code>
     </MixedArgument>
     <MixedArrayAccess>
+      <code><![CDATA[$tokens[$classPointer]['code']]]></code>
+      <code><![CDATA[$tokens[$classPointer]['content']]]></code>
       <code><![CDATA[$tokens[$i]['bracket_closer']]]></code>
       <code><![CDATA[$tokens[$i]['code']]]></code>
       <code><![CDATA[$tokens[$i]['parenthesis_closer']]]></code>
-      <code><![CDATA[$tokens[$operator]['code']]]></code>
+      <code><![CDATA[$tokens[$operatorPointer]['code']]]></code>
       <code><![CDATA[$tokens[$parenthesisOpenerPointer]['code']]]></code>
       <code><![CDATA[$tokens[$parenthesisOpenerPointer]['parenthesis_closer']]]></code>
-      <code><![CDATA[$tokens[$prev]['code']]]></code>
-      <code><![CDATA[$tokens[$prev]['code']]]></code>
-      <code><![CDATA[$tokens[$prev]['content']]]></code>
       <code><![CDATA[$tokens[$previousPointer]['code']]]></code>
       <code><![CDATA[$tokens[$stringPointer]['content']]]></code>
     </MixedArrayAccess>
@@ -77,24 +72,20 @@
       <code><![CDATA[$lastCommaPointer]]></code>
     </MixedOperand>
     <MixedReturnStatement>
-      <code><![CDATA[$tokens[$prev]['content']]]></code>
+      <code><![CDATA[in_array($tokens[$classPointer]['code'], [\T_STRING, \T_SELF, \T_PARENT, \T_STATIC], true)
+            ? $tokens[$classPointer]['content']
+            : null]]></code>
+      <code><![CDATA[in_array($tokens[$classPointer]['code'], [\T_STRING, \T_SELF, \T_PARENT, \T_STATIC], true)
+            ? $tokens[$classPointer]['content']
+            : null]]></code>
     </MixedReturnStatement>
     <ParamNameMismatch>
       <code><![CDATA[$stringPointer]]></code>
     </ParamNameMismatch>
-    <PossiblyInvalidArrayOffset>
-      <code><![CDATA[$tokens[$prev]]]></code>
-      <code><![CDATA[$tokens[$prev]]]></code>
-      <code><![CDATA[$tokens[$prev]]]></code>
-    </PossiblyInvalidArrayOffset>
-    <PossiblyNullArrayOffset>
-      <code><![CDATA[$tokens]]></code>
-      <code><![CDATA[$tokens]]></code>
-    </PossiblyNullArrayOffset>
   </file>
   <file src="IxDFCodingStandard/Sniffs/Laravel/DisallowGuardedAttributeSniff.php">
     <InternalMethod>
-      <code><![CDATA[ClassHelper::getFullyQualifiedName($phpcsFile, $classTokenPointer)]]></code>
+      <code><![CDATA[ClassHelper::getFullyQualifiedName($phpcsFile, $currScope)]]></code>
     </InternalMethod>
     <InvalidStringClass>
       <code><![CDATA[new $classFQCN()]]></code>
@@ -108,9 +99,6 @@
     <ParamNameMismatch>
       <code><![CDATA[$varPointer]]></code>
     </ParamNameMismatch>
-    <PossiblyFalseArgument>
-      <code><![CDATA[$classTokenPointer]]></code>
-    </PossiblyFalseArgument>
     <UnanalyzedCode>
       <code><![CDATA[$error = 'Usage of unguarded Model attributes is forbidden for security reasons.';]]></code>
     </UnanalyzedCode>
@@ -186,24 +174,26 @@
     </ParamNameMismatch>
   </file>
   <file src="IxDFCodingStandard/Sniffs/NamingConventions/CamelCaseRouteNameSniff.php">
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[$tokens]]></code>
-    </MixedArgumentTypeCoercion>
+    <InternalMethod>
+      <code><![CDATA[TokenHelper::findNextEffective($phpcsFile, $stringPointer + 1)]]></code>
+    </InternalMethod>
+    <MixedArgument>
+      <code><![CDATA[$routeName]]></code>
+      <code><![CDATA[$tokens[$openerPointer]['parenthesis_closer']]]></code>
+    </MixedArgument>
     <MixedArrayAccess>
       <code><![CDATA[$currentToken['content']]]></code>
+      <code><![CDATA[$phpcsFile->getTokens()[$routeNamePointer]['content']]]></code>
+      <code><![CDATA[$tokens[$openerPointer]['code']]]></code>
+      <code><![CDATA[$tokens[$openerPointer]['parenthesis_closer']]]></code>
     </MixedArrayAccess>
     <MixedAssignment>
       <code><![CDATA[$currentToken]]></code>
+      <code><![CDATA[$routeName]]></code>
     </MixedAssignment>
     <ParamNameMismatch>
       <code><![CDATA[$stringPointer]]></code>
     </ParamNameMismatch>
-    <PossiblyFalseArgument>
-      <code><![CDATA[$routeNameLocation]]></code>
-    </PossiblyFalseArgument>
-    <PossiblyInvalidArrayOffset>
-      <code><![CDATA[$tokens[$routeNameLocation]]]></code>
-    </PossiblyInvalidArrayOffset>
   </file>
   <file src="IxDFCodingStandard/Sniffs/NamingConventions/MeaningfulVariableNameSniff.php">
     <DeprecatedProperty>

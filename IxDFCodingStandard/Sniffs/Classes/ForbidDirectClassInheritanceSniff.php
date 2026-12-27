@@ -36,11 +36,9 @@ final class ForbidDirectClassInheritanceSniff implements Sniff
         }
 
         $replaceBy = $this->forbiddenClasses[$parentFQCN];
-        $error = sprintf(
-            'Class “%s” is forbidden for direct inheritance, “%s” should be used instead.',
-            $parentFQCN,
-            $replaceBy
-        );
+        $error = $replaceBy === null
+            ? sprintf('Class “%s” is forbidden for direct inheritance.', $parentFQCN)
+            : sprintf('Class “%s” is forbidden for direct inheritance, “%s” should be used instead.', $parentFQCN, $replaceBy);
         $phpcsFile->addError($error, $classPointer, self::FORBIDDEN_CLASS_INHERITED);
     }
 }
