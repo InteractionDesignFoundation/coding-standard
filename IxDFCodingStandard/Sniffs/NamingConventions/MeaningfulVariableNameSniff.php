@@ -32,6 +32,7 @@ final class MeaningfulVariableNameSniff extends AbstractVariableSniff
      * @param \PHP_CodeSniffer\Files\File $phpcsFile The file being scanned.
      * @param int|string $stackPtr The position of the current token in the stack passed in $tokens.
      */
+    #[\Override]
     protected function processVariable(File $phpcsFile, $stackPtr): void
     {
         $tokens = $phpcsFile->getTokens();
@@ -49,6 +50,7 @@ final class MeaningfulVariableNameSniff extends AbstractVariableSniff
      * @param \PHP_CodeSniffer\Files\File $phpcsFile The file being scanned.
      * @param int|string $stackPtr The position of the current token in the stack passed in $tokens.
      */
+    #[\Override]
     protected function processMemberVar(File $phpcsFile, $stackPtr): void
     {
         $tokens = $phpcsFile->getTokens();
@@ -66,6 +68,7 @@ final class MeaningfulVariableNameSniff extends AbstractVariableSniff
      * @param \PHP_CodeSniffer\Files\File $phpcsFile The file being scanned.
      * @param int|string $stackPtr The position of the double-quoted string.
      */
+    #[\Override]
     protected function processVariableInString(File $phpcsFile, $stackPtr): void // phpcs:ignore SlevomatCodingStandard.Complexity.Cognitive.ComplexityTooHigh
     {
         $tokens = $phpcsFile->getTokens();

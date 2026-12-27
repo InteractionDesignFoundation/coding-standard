@@ -17,6 +17,7 @@ final class ForbidMethodDeclarationSniff implements Sniff
     public array $forbiddenMethods = [];
 
     /** @return list<int> */
+    #[\Override]
     public function register(): array
     {
         return [
@@ -25,6 +26,7 @@ final class ForbidMethodDeclarationSniff implements Sniff
     }
 
     /** @param int $classPointer */
+    #[\Override]
     public function process(File $phpcsFile, $classPointer): void
     {
         /** @var class-string $fqcn */

@@ -1,53 +1,226 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="6.16.1@f1f5de594dc76faf8784e02d3dc4716c91c6f6ac">
+<files psalm-version="7.54.0@86bca4c9fdc5282531ea1d9d13f9b2ce171e2ed8">
   <file src="IxDFCodingStandard/Sniffs/Classes/ForbidDirectClassInheritanceSniff.php">
-    <UndefinedClass>
-      <code><![CDATA[Sniff]]></code>
-    </UndefinedClass>
+    <ParamNameMismatch>
+      <code><![CDATA[$classPointer]]></code>
+    </ParamNameMismatch>
+    <PossiblyNullArgument>
+      <code><![CDATA[$replaceBy]]></code>
+    </PossiblyNullArgument>
   </file>
   <file src="IxDFCodingStandard/Sniffs/Classes/ForbidMethodDeclarationSniff.php">
-    <UndefinedClass>
-      <code><![CDATA[Sniff]]></code>
-    </UndefinedClass>
+    <ArgumentTypeCoercion>
+      <code><![CDATA[$type]]></code>
+    </ArgumentTypeCoercion>
+    <InternalMethod>
+      <code><![CDATA[ClassHelper::getFullyQualifiedName($phpcsFile, $classPointer)]]></code>
+    </InternalMethod>
+    <ParamNameMismatch>
+      <code><![CDATA[$classPointer]]></code>
+    </ParamNameMismatch>
   </file>
   <file src="IxDFCodingStandard/Sniffs/Files/BemCasedFilenameSniff.php">
-    <UndefinedClass>
-      <code><![CDATA[Sniff]]></code>
-    </UndefinedClass>
-  </file>
-  <file src="IxDFCodingStandard/Sniffs/Functions/ForbiddenFunctionsSniff.php">
-    <UndefinedClass>
-      <code><![CDATA[BaseForbiddenFunctionsSniff]]></code>
-    </UndefinedClass>
+    <WeakHash>
+      <code><![CDATA[md5($filename)]]></code>
+    </WeakHash>
   </file>
   <file src="IxDFCodingStandard/Sniffs/Functions/MissingOptionalArgumentSniff.php">
-    <UndefinedClass>
-      <code><![CDATA[Sniff]]></code>
-    </UndefinedClass>
+    <DeprecatedProperty>
+      <code><![CDATA[Tokens::$emptyTokens]]></code>
+      <code><![CDATA[Tokens::$emptyTokens]]></code>
+      <code><![CDATA[Tokens::$methodPrefixes]]></code>
+    </DeprecatedProperty>
+    <InternalMethod>
+      <code><![CDATA[TokenHelper::findNextEffective($phpcsFile, $lastCommaPointer + 1, $parenthesisPointers['closer'])]]></code>
+      <code><![CDATA[TokenHelper::findNextEffective($phpcsFile, $stringPointer + 1)]]></code>
+      <code><![CDATA[TokenHelper::findPreviousEffective($phpcsFile, $stringPointer - 1)]]></code>
+    </InternalMethod>
+    <MixedArgument>
+      <code><![CDATA[$lastCommaPointer + 1]]></code>
+    </MixedArgument>
+    <MixedArrayAccess>
+      <code><![CDATA[$tokens[$i]['bracket_closer']]]></code>
+      <code><![CDATA[$tokens[$i]['code']]]></code>
+      <code><![CDATA[$tokens[$i]['parenthesis_closer']]]></code>
+      <code><![CDATA[$tokens[$operator]['code']]]></code>
+      <code><![CDATA[$tokens[$parenthesisOpenerPointer]['code']]]></code>
+      <code><![CDATA[$tokens[$parenthesisOpenerPointer]['parenthesis_closer']]]></code>
+      <code><![CDATA[$tokens[$prev]['code']]]></code>
+      <code><![CDATA[$tokens[$prev]['code']]]></code>
+      <code><![CDATA[$tokens[$prev]['content']]]></code>
+      <code><![CDATA[$tokens[$previousPointer]['code']]]></code>
+      <code><![CDATA[$tokens[$stringPointer]['content']]]></code>
+    </MixedArrayAccess>
+    <MixedArrayOffset>
+      <code><![CDATA[$tokens[$i]]]></code>
+      <code><![CDATA[$tokens[$i]]]></code>
+      <code><![CDATA[$tokens[$i]]]></code>
+      <code><![CDATA[$tokens[$i]]]></code>
+      <code><![CDATA[$tokens[$i]]]></code>
+    </MixedArrayOffset>
+    <MixedArrayTypeCoercion>
+      <code><![CDATA[$tokens[$i]]]></code>
+      <code><![CDATA[$tokens[$i]]]></code>
+      <code><![CDATA[$tokens[$i]]]></code>
+      <code><![CDATA[$tokens[$i]]]></code>
+      <code><![CDATA[$tokens[$i]]]></code>
+    </MixedArrayTypeCoercion>
+    <MixedAssignment>
+      <code><![CDATA[$commaPointers[]]]></code>
+      <code><![CDATA[$i]]></code>
+      <code><![CDATA[$i]]></code>
+      <code><![CDATA[$i]]></code>
+      <code><![CDATA[$lastCommaPointer]]></code>
+    </MixedAssignment>
+    <MixedOperand>
+      <code><![CDATA[$i]]></code>
+      <code><![CDATA[$lastCommaPointer]]></code>
+    </MixedOperand>
+    <MixedReturnStatement>
+      <code><![CDATA[$tokens[$prev]['content']]]></code>
+    </MixedReturnStatement>
+    <ParamNameMismatch>
+      <code><![CDATA[$stringPointer]]></code>
+    </ParamNameMismatch>
+    <PossiblyInvalidArrayOffset>
+      <code><![CDATA[$tokens[$prev]]]></code>
+      <code><![CDATA[$tokens[$prev]]]></code>
+      <code><![CDATA[$tokens[$prev]]]></code>
+    </PossiblyInvalidArrayOffset>
+    <PossiblyNullArrayOffset>
+      <code><![CDATA[$tokens]]></code>
+      <code><![CDATA[$tokens]]></code>
+    </PossiblyNullArrayOffset>
   </file>
   <file src="IxDFCodingStandard/Sniffs/Laravel/DisallowGuardedAttributeSniff.php">
+    <InternalMethod>
+      <code><![CDATA[ClassHelper::getFullyQualifiedName($phpcsFile, $classTokenPointer)]]></code>
+    </InternalMethod>
+    <InvalidStringClass>
+      <code><![CDATA[new $classFQCN()]]></code>
+    </InvalidStringClass>
+    <MixedArrayAccess>
+      <code><![CDATA[$varToken['content']]]></code>
+    </MixedArrayAccess>
+    <MixedAssignment>
+      <code><![CDATA[$varToken]]></code>
+    </MixedAssignment>
+    <ParamNameMismatch>
+      <code><![CDATA[$varPointer]]></code>
+    </ParamNameMismatch>
+    <PossiblyFalseArgument>
+      <code><![CDATA[$classTokenPointer]]></code>
+    </PossiblyFalseArgument>
+    <UnanalyzedCode>
+      <code><![CDATA[$error = 'Usage of unguarded Model attributes is forbidden for security reasons.';]]></code>
+    </UnanalyzedCode>
     <UndefinedClass>
-      <code><![CDATA[AbstractScopeSniff]]></code>
+      <code><![CDATA[$modelInstance]]></code>
+      <code><![CDATA[\Illuminate\Database\Eloquent\Model]]></code>
     </UndefinedClass>
   </file>
   <file src="IxDFCodingStandard/Sniffs/Laravel/NonExistingBladeTemplateSniff.php">
-    <UndefinedClass>
-      <code><![CDATA[Sniff]]></code>
-    </UndefinedClass>
+    <MixedArgument>
+      <code><![CDATA[$tokenContent]]></code>
+    </MixedArgument>
+    <MixedArgumentTypeCoercion>
+      <code><![CDATA[$position]]></code>
+      <code><![CDATA[$position]]></code>
+      <code><![CDATA[$position]]></code>
+      <code><![CDATA[$position]]></code>
+      <code><![CDATA[$position]]></code>
+      <code><![CDATA[$position]]></code>
+      <code><![CDATA[$position]]></code>
+      <code><![CDATA[$tokens]]></code>
+      <code><![CDATA[$tokens]]></code>
+    </MixedArgumentTypeCoercion>
+    <MixedArrayAccess>
+      <code><![CDATA[$token['content']]]></code>
+      <code><![CDATA[$token['type']]]></code>
+    </MixedArrayAccess>
+    <MixedAssignment>
+      <code><![CDATA[$token]]></code>
+      <code><![CDATA[$tokenContent]]></code>
+    </MixedAssignment>
+    <WeakHash>
+      <code><![CDATA[md5($filename)]]></code>
+    </WeakHash>
   </file>
   <file src="IxDFCodingStandard/Sniffs/Laravel/RequireCustomAbortMessageSniff.php">
-    <UndefinedClass>
-      <code><![CDATA[Sniff]]></code>
-    </UndefinedClass>
+    <InternalMethod>
+      <code><![CDATA[TokenHelper::findNextEffective(
+                $phpcsFile,
+                $nextEffectiveTokenPosition + 1,
+                $closeFunctionParenthesisTokenPosition + 1
+            )]]></code>
+      <code><![CDATA[TokenHelper::findNextEffective($phpcsFile, $functionPointer + 1)]]></code>
+    </InternalMethod>
+    <MixedArgument>
+      <code><![CDATA[$closeFunctionParenthesisTokenPosition + 1]]></code>
+      <code><![CDATA[$commaToken['nested_parenthesis']]]></code>
+      <code><![CDATA[$tokens[$functionPointer]['nested_parenthesis'] ?? []]]></code>
+    </MixedArgument>
+    <MixedArrayAccess>
+      <code><![CDATA[$commaToken['nested_parenthesis']]]></code>
+      <code><![CDATA[$tokens[$functionPointer]['content']]]></code>
+      <code><![CDATA[$tokens[$nextEffectiveTokenPosition]['code']]]></code>
+      <code><![CDATA[$tokens[$nextEffectiveTokenPosition]['parenthesis_closer']]]></code>
+      <code><![CDATA[$tokens[$nextEffectiveTokenPosition]['type']]]></code>
+      <code><![CDATA[$tokens[$nextEffectiveTokenPosition]['type']]]></code>
+      <code><![CDATA[$tokens[$nextEffectiveTokenPosition]['type']]]></code>
+      <code><![CDATA[$tokens[$prevToken]['code']]]></code>
+      <code><![CDATA[$tokens[$prevToken]['code']]]></code>
+    </MixedArrayAccess>
+    <MixedArrayOffset>
+      <code><![CDATA[$ignore[$tokens[$prevToken]['code']]]]></code>
+    </MixedArrayOffset>
+    <MixedAssignment>
+      <code><![CDATA[$closeFunctionParenthesisTokenPosition]]></code>
+      <code><![CDATA[$commaToken]]></code>
+    </MixedAssignment>
+    <MixedOperand>
+      <code><![CDATA[$closeFunctionParenthesisTokenPosition]]></code>
+    </MixedOperand>
+    <ParamNameMismatch>
+      <code><![CDATA[$functionPointer]]></code>
+    </ParamNameMismatch>
   </file>
   <file src="IxDFCodingStandard/Sniffs/NamingConventions/CamelCaseRouteNameSniff.php">
-    <UndefinedClass>
-      <code><![CDATA[Sniff]]></code>
-    </UndefinedClass>
+    <MixedArgumentTypeCoercion>
+      <code><![CDATA[$tokens]]></code>
+    </MixedArgumentTypeCoercion>
+    <MixedArrayAccess>
+      <code><![CDATA[$currentToken['content']]]></code>
+    </MixedArrayAccess>
+    <MixedAssignment>
+      <code><![CDATA[$currentToken]]></code>
+    </MixedAssignment>
+    <ParamNameMismatch>
+      <code><![CDATA[$stringPointer]]></code>
+    </ParamNameMismatch>
+    <PossiblyFalseArgument>
+      <code><![CDATA[$routeNameLocation]]></code>
+    </PossiblyFalseArgument>
+    <PossiblyInvalidArrayOffset>
+      <code><![CDATA[$tokens[$routeNameLocation]]]></code>
+    </PossiblyInvalidArrayOffset>
   </file>
   <file src="IxDFCodingStandard/Sniffs/NamingConventions/MeaningfulVariableNameSniff.php">
-    <UndefinedClass>
-      <code><![CDATA[AbstractVariableSniff]]></code>
-    </UndefinedClass>
+    <DeprecatedProperty>
+      <code><![CDATA[$this->phpReservedVars]]></code>
+    </DeprecatedProperty>
+    <MixedArrayAccess>
+      <code><![CDATA[$tokens[$stackPtr]['content']]]></code>
+      <code><![CDATA[$tokens[$stackPtr]['content']]]></code>
+      <code><![CDATA[$tokens[$stackPtr]['content']]]></code>
+    </MixedArrayAccess>
+    <MixedAssignment>
+      <code><![CDATA[$subject]]></code>
+    </MixedAssignment>
+    <PossiblyInvalidArgument>
+      <code><![CDATA[$stackPtr]]></code>
+      <code><![CDATA[$stackPtr]]></code>
+      <code><![CDATA[$stackPtr]]></code>
+    </PossiblyInvalidArgument>
   </file>
 </files>

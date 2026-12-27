@@ -19,12 +19,14 @@ final class MissingOptionalArgumentSniff implements Sniff
     public array $staticMethods = [];
 
     /** @return array<int, (int|string)> */
+    #[\Override]
     public function register(): array
     {
         return TokenHelper::NAME_TOKEN_CODES;
     }
 
     /** @inheritDoc */
+    #[\Override]
     public function process(File $phpcsFile, $stringPointer): void // phpcs:ignore SlevomatCodingStandard.Complexity.Cognitive.ComplexityTooHigh
     {
         $tokens = $phpcsFile->getTokens();

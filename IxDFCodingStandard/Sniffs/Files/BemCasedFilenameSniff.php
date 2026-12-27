@@ -21,12 +21,14 @@ final class BemCasedFilenameSniff implements Sniff
     private array $checkedFiles = [];
 
     /** @inheritDoc */
+    #[\Override]
     public function register(): array
     {
         return [\T_INLINE_HTML, \T_OPEN_TAG];
     }
 
     /** @inheritDoc */
+    #[\Override]
     public function process(File $phpcsFile, $stackPtr): int // phpcs:ignore SlevomatCodingStandard.Complexity.Cognitive.ComplexityTooHigh
     {
         $filename = $phpcsFile->getFilename();

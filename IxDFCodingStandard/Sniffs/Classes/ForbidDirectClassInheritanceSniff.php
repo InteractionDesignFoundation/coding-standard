@@ -17,6 +17,7 @@ final class ForbidDirectClassInheritanceSniff implements Sniff
     public array $forbiddenClasses = [];
 
     /** @return list<int> */
+    #[\Override]
     public function register(): array
     {
         return [
@@ -25,6 +26,7 @@ final class ForbidDirectClassInheritanceSniff implements Sniff
     }
 
     /** @param int $classPointer */
+    #[\Override]
     public function process(File $phpcsFile, $classPointer): void
     {
         $parentFQCN = $phpcsFile->findExtendedClassName($classPointer);
