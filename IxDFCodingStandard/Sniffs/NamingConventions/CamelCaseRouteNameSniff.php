@@ -2,6 +2,7 @@
 
 namespace IxDFCodingStandard\Sniffs\NamingConventions;
 
+use IxDFCodingStandard\Helpers\TokenHelper;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
 
@@ -29,23 +30,31 @@ final class CamelCaseRouteNameSniff implements Sniff
             return;
         }
 
-        $this->processRouteName($phpcsFile, $stringPointer, $tokens);
+        $openerPointer = TokenHelper::findNextEffective($phpcsFile, $stringPointer + 1);
+        if ($openerPointer === null || $tokens[$openerPointer]['code'] !== \T_OPEN_PARENTHESIS) {
+            return; // not a call, e.g. $user->name
+        }
+
+        $routeNamePointer = $phpcsFile->findNext(
+            \T_CONSTANT_ENCAPSED_STRING,
+            $openerPointer + 1,
+            $tokens[$openerPointer]['parenthesis_closer']
+        );
+        if ($routeNamePointer === false) {
+            return;
+        }
+
+        $this->processRouteName($phpcsFile, $routeNamePointer);
     }
 
-    /**
-     * Finds the route name and tests it against the camel case pattern.
-     * If an issue is found, it adds an error.
-     * @param array<array<string>> $tokens
-     **/
-    public function processRouteName(File $phpcsFile, int $stackPointer, array $tokens): void
+    private function processRouteName(File $phpcsFile, int $routeNamePointer): void
     {
-        $routeNameLocation = $phpcsFile->findNext(\T_CONSTANT_ENCAPSED_STRING, $stackPointer);
-        $routeName = $tokens[$routeNameLocation]['content'];
+        $routeName = $phpcsFile->getTokens()[$routeNamePointer]['content'];
 
         if (!$this->isCamelCase($routeName)) {
             $phpcsFile->addError(
                 'Route name is not camel cased',
-                $routeNameLocation,
+                $routeNamePointer,
                 self::CODE_NOT_CAMEL_CASE_ROUTE_NAME
             );
         }

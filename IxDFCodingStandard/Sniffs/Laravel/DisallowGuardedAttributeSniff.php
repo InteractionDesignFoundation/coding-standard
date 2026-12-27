@@ -33,9 +33,7 @@ final class DisallowGuardedAttributeSniff extends AbstractScopeSniff
             return;
         }
 
-        $classTokenPointer = $phpcsFile->findPrevious([\T_CLASS], $varPointer);
-
-        $classFQCN = ClassHelper::getFullyQualifiedName($phpcsFile, $classTokenPointer);
+        $classFQCN = ClassHelper::getFullyQualifiedName($phpcsFile, $currScope);
 
         $probablyModelInstance = new $classFQCN(); // @todo find a more performant option
         if (! $probablyModelInstance instanceof \Illuminate\Database\Eloquent\Model) {

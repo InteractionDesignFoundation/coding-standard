@@ -26,11 +26,14 @@ Forbid a given list of classes from being inherited directly.
 <rule ref="IxDFCodingStandard.Classes.ForbidDirectClassInheritance">
     <properties>
         <property name="forbiddenClasses" type="array">
-            <element value="\Illuminate\Database\Eloquent\Model"/>
+            <element key="\Illuminate\Database\Eloquent\Model" value="\App\Models\Model"/>
+            <element key="\Illuminate\Http\Request" value="null"/>
         </property>
     </properties>
 </rule>
 ```
+
+The key is the forbidden class as it is written after `extends`. The value is the class to use instead, or `null` if there is none.
 
 ### Classes.ForbidMethodDeclaration
 Forbid declaration of given methods.
