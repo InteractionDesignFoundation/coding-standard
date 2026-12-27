@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: coding-standard-${{ github.ref }}
@@ -22,6 +22,9 @@ jobs:
     timeout-minutes: 7
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A persisted GITHUB_TOKEN would win over the ixdf-bot token of the push below.
+          persist-credentials: false
 
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
@@ -38,9 +41,29 @@ jobs:
         run: composer rector
 
       - name: Apply Coding Standard
-        run: composer cs
+        # Twice: PHPCBF runs last and can leave code that PHP CS Fixer changes only on the next run.
+        run: composer cs && composer cs
 
+      # Pushed as ixdf-bot: after a GITHUB_TOKEN push, the checks of the pull request wait for manual approval.
       - name: Commit Fixes (if any)
-        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
-        with:
-          commit_message: 'style: apply coding standard'
+        env:
+          GH_TOKEN: ${{ secrets.IXDF_BOT_TOKEN }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          MESSAGE: 'style: apply coding standard'
+        run: |
+          git diff --quiet && exit 0
+          # The push starts this workflow again, so fixes that never settle would loop forever.
+          if [ "$(git log -1 --format=%s)" = "$MESSAGE" ]; then
+            echo "::error::The fixers still change files after their own commit. Run 'composer rector' and 'composer cs' locally to find the rules that undo each other."
+            git diff --stat
+            exit 1
+          fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The secret IXDF_BOT_TOKEN is missing, so the fixes cannot be pushed. Run 'composer rector' and 'composer cs' locally."
+            exit 1
+          fi
+          git config user.name 'GitHub Actions'
+          git config user.email 'actions@github.com'
+          git commit --all --message "$MESSAGE"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:$REF"
